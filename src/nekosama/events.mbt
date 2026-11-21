@@ -157,7 +157,7 @@ fn sibling_text_channels(
     if by_position != 0 {
       by_position
     } else {
-      a.id.compare(b.id)
+      Compare::compare(a.id, b.id)
     }
   })
   siblings.map(channel => channel.id)

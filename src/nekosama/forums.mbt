@@ -235,7 +235,7 @@ async fn refresh_forum_index(
   let live = http.guild_ref(guild_id).active_threads().threads.filter(thread => {
     @model.flatten(thread.parent_id) == Some(forum_id)
   })
-  live.sort_by((a, b) => a.id.compare(b.id))
+  live.sort_by((a, b) => Compare::compare(a.id, b.id))
   let archived = http
     .channel_ref(forum_id)
     .public_archived_threads(limit=ARCHIVED_FETCH_LIMIT).threads catch {

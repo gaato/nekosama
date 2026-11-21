@@ -44,7 +44,7 @@ component ids and the `config.json` layout are unchanged.
 
 ## Prerequisites
 
-- MoonBit toolchain `0.10.20+65efd5b93` (also pinned by CI and the container)
+- MoonBit toolchain `0.10.22+124d61d05` (also pinned by CI and the container)
 - A C toolchain plus OpenSSL and zlib development headers
 - A Discord application with the Server Members Intent and Message Content
   Intent enabled

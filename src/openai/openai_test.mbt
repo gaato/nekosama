@@ -102,7 +102,7 @@ async test "HTTP failures retain the status and diagnostic body" {
     client.chat_completion("test-model", [@openai.ChatMessage::user("x")])
   catch {
     @openai.OpenAIError::Api(
-      Response(@client.ResponseFailure::UnexpectedStatus(head, body=actual))
+      Response(@client.ResponseFailure::UnexpectedStatus(head, body=actual)),
     ) => {
       assert_eq(head.status, 403)
       assert_eq(actual, body)
@@ -127,7 +127,7 @@ async test "invalid completion JSON retains the response head" {
     client.chat_completion("test-model", [@openai.ChatMessage::user("x")])
   catch {
     @openai.OpenAIError::Api(
-      Response(@client.ResponseFailure::Deserialization(head, body~, ..))
+      Response(@client.ResponseFailure::Deserialization(head, body~, ..)),
     ) => {
       assert_eq(head.status, 200)
       assert_eq(body, b"not JSON")

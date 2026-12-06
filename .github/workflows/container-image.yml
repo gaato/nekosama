@@ -15,7 +15,7 @@ jobs:
   build-and-push:
     # Production runs on an arm64 host, so build natively instead of under
     # QEMU, where the native MoonBit build takes about 25 minutes.
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     permissions:
       contents: read
       packages: write
